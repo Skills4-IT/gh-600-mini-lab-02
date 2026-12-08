@@ -1,0 +1,12 @@
+{
+  "servers": {
+    "ado-remote-mcp": {
+      "url": "https://mcp.dev.azure.com/skills4-it-training",
+      "type": "http",
+      "headers": {
+        "X-MCP-Toolsets": "wit",
+      }
+    }
+  },
+  "inputs": []
+}
