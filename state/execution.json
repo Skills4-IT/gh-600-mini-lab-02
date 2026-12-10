@@ -1,0 +1,14 @@
+{
+  "issueId": 6,
+  "source": "azure-devops",
+  "phase": "review",
+  "completed": ["research", "planning", "implementation", "testing"],
+  "pending": ["review"],
+  "artifacts": [
+    "state/requirements.md",
+    "state/plan.md",
+    "state/acceptance-tests.md",
+    "tests/bijlagen.test.js"
+  ],
+  "retryCount": 1
+}
