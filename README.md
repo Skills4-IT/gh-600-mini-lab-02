@@ -3,7 +3,9 @@
 Starter-app voor de GH-600 agent-labs. Medewerkers leggen onkosten vast als concept en dienen ze in.
 Vanilla HTML, CSS en JavaScript (ES-modules), zonder frameworks en zonder dependencies.
 
-> Deze app kan nog **geen bijlagen** (bonnetjes) toevoegen. Dat is precies wat je in de labs gaat bouwen.
+Een declaratie kan één optioneel bonnetje bevatten. De bestandsnaam en inhoud
+worden lokaal in de browser opgeslagen; via de bestandsnaam kan het bonnetje
+voor controle worden gedownload.
 
 ## Starten
 
@@ -51,4 +53,10 @@ server.js             Kleine statische webserver (ES-modules laden niet via file
 | Datum | Niet in de toekomst, maximaal 90 dagen oud |
 | Categorie | Reiskosten, Maaltijd, Kantoorartikelen, Opleiding of Overig |
 | Status | Nieuw is Concept; alleen een concept kan worden ingediend of verwijderd |
-| Bijlagelimiet | 5 MiB per bestand; de bijlagefunctie wordt in Lab 4 toegevoegd |
+| Bijlagelimiet | 5 MiB per bestand, extensie PDF, JPG of PNG |
+
+De controle gebruikt alleen extensie en bestandsgrootte, niet de bestandsinhoud.
+Browseropslag is beperkt en verschilt per browser; door de codering kan ook
+een bestand binnen de limiet niet passen. In dat geval blijft het formulier
+staan en verschijnt een foutmelding. Lokale browserdata kunnen verdwijnen
+wanneer de gebruiker browsergegevens wist.

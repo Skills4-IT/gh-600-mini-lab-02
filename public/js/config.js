@@ -20,6 +20,9 @@ export const MAX_OUDERDOM_DAGEN = 90;
 /** Maximale grootte van één bijlage, in MiB. */
 export const MAX_BIJLAGE_MB = 5;
 
+/** Ondersteunde bestandsextensies voor bonnetjes. */
+export const BIJLAGE_EXTENSIES = Object.freeze(['pdf', 'jpg', 'png']);
+
 /** Sleutel waaronder declaraties in localStorage worden bewaard. */
 export const OPSLAG_SLEUTEL = 'mijn-declaratie.declaraties';
 

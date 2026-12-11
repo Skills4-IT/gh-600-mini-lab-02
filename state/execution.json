@@ -8,7 +8,9 @@
     "state/requirements.md",
     "state/plan.md",
     "state/acceptance-tests.md",
-    "tests/bijlagen.test.js"
+    "tests/bijlagen.test.js",
+    "tests/bijlagen-integratie.test.js",
+    "state/review.md"
   ],
-  "retryCount": 1
+  "retryCount": 3
 }

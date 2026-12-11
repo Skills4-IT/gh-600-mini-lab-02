@@ -10,9 +10,28 @@ import {
   MAX_BEDRAG,
   MAX_OMSCHRIJVING,
   MAX_OUDERDOM_DAGEN,
+  MAX_BIJLAGE_MB,
+  BIJLAGE_EXTENSIES,
 } from './config.js';
 
 const DAG_MS = 24 * 60 * 60 * 1000;
+
+/** Valideert een optionele bijlage op extensie en grootte. */
+export function valideerBijlage(bestand) {
+  const fouten = {};
+  if (bestand) {
+    const extensie = typeof bestand.name === 'string' && bestand.name.includes('.')
+      ? bestand.name.split('.').pop().toLowerCase() : '';
+    if (!BIJLAGE_EXTENSIES.includes(extensie)) {
+      fouten.bijlage = `Kies een bestand met extensie ${BIJLAGE_EXTENSIES.map((e) => e.toUpperCase()).join(', ').replace(/, ([^,]+)$/, ' of $1')}.`;
+    } else if (!Number.isFinite(bestand.size) || bestand.size < 0) {
+      fouten.bijlage = 'De bestandsgrootte is ongeldig.';
+    } else if (bestand.size > MAX_BIJLAGE_MB * 1024 * 1024) {
+      fouten.bijlage = `De bijlage mag maximaal ${MAX_BIJLAGE_MB} MiB zijn.`;
+    }
+  }
+  return { geldig: Object.keys(fouten).length === 0, fouten };
+}
 
 /**
  * Controleert de invoer van een declaratie.

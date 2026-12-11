@@ -52,6 +52,13 @@ function maakRij(d) {
   meta.className = 'declaratie__meta';
   meta.textContent = `${d.categorie} · ${formatDatum(d.datum)}`;
   info.append(titel, meta);
+  if (d.bijlage) {
+    const link = document.createElement('a');
+    link.textContent = d.bijlage.naam;
+    link.href = d.bijlage.data;
+    link.download = d.bijlage.naam;
+    info.append(link);
+  }
 
   const bedrag = document.createElement('span');
   bedrag.className = 'declaratie__bedrag';

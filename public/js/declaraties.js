@@ -12,14 +12,17 @@ import { OPSLAG_SLEUTEL, STATUS } from './config.js';
  * @property {string} categorie
  * @property {string} status      Zie STATUS in config.js
  * @property {string} aangemaakt  ISO-tijdstempel
+ * @property {{naam: string, data: string}} [bijlage]
  */
 
-function lees(opslag) {
+function lees(opslag, strikt = false) {
   try {
     const ruw = opslag.getItem(OPSLAG_SLEUTEL);
     const lijst = ruw ? JSON.parse(ruw) : [];
+    if (strikt && !Array.isArray(lijst)) throw new Error('Ongeldige opslag');
     return Array.isArray(lijst) ? lijst : [];
-  } catch {
+  } catch (fout) {
+    if (strikt) throw fout;
     return [];
   }
 }
@@ -44,7 +47,7 @@ export function maakDeclaratieOpslag(opslag) {
     },
 
     /** Gaat ervan uit dat de invoer al gevalideerd is. @returns {Declaratie} */
-    voegToe({ omschrijving, bedrag, datum, categorie }) {
+    voegToe({ omschrijving, bedrag, datum, categorie, bijlage }) {
       const declaratie = {
         id: nieuwId(),
         omschrijving: omschrijving.trim(),
@@ -54,18 +57,19 @@ export function maakDeclaratieOpslag(opslag) {
         status: STATUS.CONCEPT,
         aangemaakt: new Date().toISOString(),
       };
-      schrijf(opslag, [...lees(opslag), declaratie]);
+      if (bijlage) declaratie.bijlage = bijlage;
+      schrijf(opslag, [...lees(opslag, true), declaratie]);
       return declaratie;
     },
 
     dienIn(id) {
-      schrijf(opslag, lees(opslag).map((d) =>
+      schrijf(opslag, lees(opslag, true).map((d) =>
         d.id === id && d.status === STATUS.CONCEPT ? { ...d, status: STATUS.INGEDIEND } : d,
       ));
     },
 
     verwijder(id) {
-      schrijf(opslag, lees(opslag).filter((d) => !(d.id === id && d.status === STATUS.CONCEPT)));
+      schrijf(opslag, lees(opslag, true).filter((d) => !(d.id === id && d.status === STATUS.CONCEPT)));
     },
   };
 }
